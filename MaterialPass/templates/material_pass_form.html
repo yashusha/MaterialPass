@@ -1,0 +1,70 @@
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <title>Оформление пропуска</title>
+
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Меню</h2>
+    <nav>
+      <a href="#" style="color: white; text-decoration: none; margin-bottom: 10px; display: block;">Главная</a>
+      <a href="#" style="color: white; text-decoration: none; margin-bottom: 10px; display: block;">Материальные пропуски</a>
+      <a href="#" style="color: white; text-decoration: none;">Настройки</a>
+    </nav>
+  </div>
+
+  <div class="main-content">
+    <h1>Создание материального пропуска</h1>
+
+    <div class="form-container">
+      <form method="POST" action="/material-pass/create/">
+        {% csrf_token %}
+
+        <label for="pass_number">Номер пропуска:</label>
+        <input type="text" id="pass_number" name="pass_number" required>
+
+        <label for="organization">Организация:</label>
+        <select id="organization" name="organization_id" required>
+          {% for org in organizations %}
+            <option value="{{ org.id }}">{{ org.name }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="checkpoint">КПП:</label>
+        <select id="checkpoint" name="checkpoint_id">
+          {% for cp in checkpoints %}
+            <option value="{{ cp.id }}">{{ cp.name }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="material_type">Вид ТМЦ:</label>
+        <select id="material_type" name="material_type_id" required>
+          {% for mt in material_types %}
+            <option value="{{ mt.id }}">{{ mt.name }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="quantity">Количество:</label>
+        <input type="number" id="quantity" name="quantity" step="0.01" required>
+
+        <label for="reason">Основание/причина:</label>
+        <textarea id="reason" name="reason"></textarea>
+
+        <label for="valid_from">Действителен с:</label>
+        <input type="datetime-local" id="valid_from" name="valid_from" required>
+
+        <label for="valid_until">Действителен до:</label>
+        <input type="datetime-local" id="valid_until" name="valid_until" required>
+
+        <button type="submit" class="submit-btn">Создать пропуск</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

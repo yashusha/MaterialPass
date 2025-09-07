@@ -1,0 +1,168 @@
+/* Обновленный CSS */
+
+:root {
+  --color-orange: #d97a2d;    /* тёплый оранжевый, неяркий */
+  --color-dark-gray: #3a3a3a; /* темно-серый */
+  --color-blue: #365f91;       /* спокойный синий */
+  --color-light-gray: #f7f7f7; /* светлый фон */
+  --color-error: #c0392b;      /* для ошибок (валидация) */
+  --color-dark-bg: #2c2f33;    /* тёмный фон для меню */
+  --color-white: #fff;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-light-gray);
+  color: var(--color-dark-gray);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Боковое меню слева */
+.sidebar {
+  width: 220px;
+  background-color: var(--color-dark-bg);
+  color: var(--color-white);
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  font-size: 1.1rem;
+  min-height: 100vh;
+}
+
+/* Заголовок в меню */
+.sidebar h2 {
+  margin: 0 0 30px 0;
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--color-orange);
+  padding-bottom: 10px;
+}
+
+/* Основной контент с формой */
+.main-content {
+  flex-grow: 1;
+  padding: 40px 50px;
+  box-sizing: border-box;
+}
+
+/* Заголовок формы */
+.main-content h1 {
+  margin-bottom: 35px;
+  color: var(--color-dark-gray);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Контейнер формы */
+.form-container {
+  max-width: 480px;
+  background-color: white;
+  border-radius: 8px;
+  padding: 25px 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+}
+
+/* Метки к полям формы */
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  color: var(--color-dark-gray);
+}
+
+/* Поля ввода и селект */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="datetime-local"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+  color: var(--color-dark-gray);
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+  resize: vertical;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="datetime-local"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-blue);
+  outline: none;
+}
+
+/* Ошибки валидации */
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: var(--color-error);
+  background-color: #fdecea;
+}
+
+.error-message {
+  font-size: 0.85rem;
+  color: var(--color-error);
+}
+
+/* Кнопка отправки */
+button.submit-btn {
+  margin-top: 25px;
+  background-color: var(--color-orange);
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 12px 0;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+button.submit-btn:hover {
+  background-color: #c96920;
+  box-shadow: 0 4px 12px rgba(217, 122, 45, 0.5);
+}
+
+button.submit-btn:active {
+  background-color: #a65316;
+  box-shadow: none;
+  transform: translateY(2px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 15px 20px;
+    font-size: 1rem;
+  }
+
+  .main-content {
+    padding: 25px 20px;
+  }
+
+  .form-container {
+    max-width: 100%;
+    padding: 20px;
+  }
+}
